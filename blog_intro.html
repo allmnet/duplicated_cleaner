@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Duplicate Cleaner - AI 기반 이미지 중복 검사 도구</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: transparent;
+            overflow: hidden;
+        }
+        
+        header {
+            background: transparent;
+            color: #2c3e50;
+            padding: 60px 40px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+        
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 10px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #e8f4f8;
+            color: #2c3e50;
+            border: 1px solid #3498db;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9em;
+        }
+        
+        .content {
+            padding: 0 20px 40px 20px;
+        }
+        
+        section {
+            margin-bottom: 60px;
+        }
+        
+        h2 {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        h3 {
+            font-size: 1.4em;
+            color: #34495e;
+            margin: 25px 0 15px 0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .feature-card .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        
+        .modes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .mode-card {
+            background: white;
+            border: 2px solid #3498db;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .mode-card:hover {
+            background: #3498db;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .mode-card h3 {
+            color: #2c3e50;
+            margin-top: 10px;
+        }
+        
+        .mode-card:hover h3,
+        .mode-card:hover p {
+            color: white;
+        }
+        
+        .mode-badge {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .advantages-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .advantages-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .advantages-list li:hover {
+            background: #e9ecef;
+            transform: translateX(10px);
+        }
+        
+        .advantages-list strong {
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .tech-badge {
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .highlight-box {
+            background: #34495e;
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .highlight-box h3 {
+            color: white;
+            margin-top: 0;
+        }
+        
+        .cta-section {
+            text-align: center;
+            padding: 40px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #2c3e50;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2em;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: transparent;
+            color: #6c757d;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .features-grid,
+            .modes-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖼️ Image Duplicate Cleaner</h1>
+            <p>AI 딥러닝 기반 이미지 중복 및 유사 이미지 검사 도구</p>
+            <div>
+                <span class="badge">🦀 Rust</span>
+                <span class="badge">🤖 MobileNetV3</span>
+                <span class="badge">⚡ 초고속</span>
+                <span class="badge">🎯 정확도 향상</span>
+            </div>
+        </header>
+        
+        <div class="content">
+            <!-- 소개 섹션 -->
+            <section>
+                <h2>📋 소개</h2>
+                <p style="font-size: 1.15em; line-height: 1.8;">
+                    <strong>Image Duplicate Cleaner</strong>는 수백, 수천 장의 이미지 중에서 중복되거나 유사한 이미지를 빠르게 찾아내는 
+                    데스크톱 애플리케이션입니다. Rust로 개발되어 <strong>매우 빠른 성능</strong>을 자랑하며, 
+                    <strong>MobileNetV3 딥러닝 모델</strong>을 내장하여 의미론적으로 유사한 이미지까지 정확하게 탐지합니다.
+                </p>
+            </section>
+
+            <!-- 주요 기능 -->
+            <section>
+                <h2>✨ 주요 기능</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="icon">🔍</div>
+                        <h3>3가지 스캔 모드</h3>
+                        <p>Hash, pHash, AI 모드를 지원하여 용도에 맞게 선택 가능. 단순 중복부터 의미론적 유사도까지 모두 탐지합니다.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="icon">🤖</div>
+                        <h3>MobileNetV3 딥러닝</h3>
+                        <p>ImageNet으로 학습된 경량 딥러닝 모델로 이미지의 내용을 이해하여 유사도를 판단합니다.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="icon">⚡</div>
+                        <h3>멀티스레드 병렬 처리</h3>
+                        <p>Rayon을 활용한 병렬 처리로 수천 장의 이미지도 빠르게 스캔합니다.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="icon">📊</div>
+                        <h3>4단계 유사도 분류</h3>
+                        <p>중복, 매우 유사, 유사, 약간 유사 4단계로 세밀하게 분류하여 결과를 제공합니다.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="icon">🎨</div>
+                        <h3>직관적인 GUI</h3>
+                        <p>eframe/egui 기반의 깔끔하고 반응성 좋은 사용자 인터페이스를 제공합니다.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="icon">💾</div>
+                        <h3>일괄 삭제 기능</h3>
+                        <p>그룹별로 선택하여 중복 이미지를 한 번에 삭제할 수 있습니다.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 스캔 모드 설명 -->
+            <section>
+                <h2>🎯 3가지 스캔 모드</h2>
+                <div class="modes-container">
+                    <div class="mode-card">
+                        <div style="font-size: 3em;">🔐</div>
+                        <h3>Hash 모드</h3>
+                        <p>파일의 SHA-256 해시를 비교하여 <strong>완전히 동일한</strong> 이미지만 탐지합니다.</p>
+                        <span class="mode-badge">가장 빠름</span>
+                        <p style="margin-top: 10px; font-size: 0.9em;">
+                            용도: 정확한 중복 파일 제거
+                        </p>
+                    </div>
+                    
+                    <div class="mode-card">
+                        <div style="font-size: 3em;">🎨</div>
+                        <h3>pHash 모드</h3>
+                        <p>Perceptual Hash와 DCT 변환을 통해 <strong>크기/압축이 다른</strong> 유사 이미지를 찾습니다.</p>
+                        <span class="mode-badge">균형잡힌 성능</span>
+                        <p style="margin-top: 10px; font-size: 0.9em;">
+                            용도: 리사이즈/재압축된 이미지 탐지
+                        </p>
+                    </div>
+                    
+                    <div class="mode-card">
+                        <div style="font-size: 3em;">🧠</div>
+                        <h3>AI 모드 (MobileNetV3)</h3>
+                        <p>딥러닝으로 이미지의 <strong>의미론적 내용</strong>을 분석하여 유사한 장면/객체를 찾습니다.</p>
+                        <span class="mode-badge">가장 정확함</span>
+                        <p style="margin-top: 10px; font-size: 0.9em;">
+                            용도: 각도/조명이 다른 유사 사진 탐지
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI 모드 특별 설명 -->
+            <div class="highlight-box">
+                <h3>🚀 AI 모드의 강력함</h3>
+                <p style="font-size: 1.1em; line-height: 1.8;">
+                    MobileNetV3 딥러닝 모델로 이미지의 내용을 이해합니다. 
+                    색상이나 밝기가 달라도, 각도나 크기가 변해도 같은 장면의 사진을 찾아냅니다.
+                </p>
+            </div>
+
+            <!-- 왜 사용해야 하나요? -->
+            <section>
+                <h2>💎 왜 사용해야 하나요?</h2>
+                <ul class="advantages-list">
+                    <li>
+                        <strong>⚡ 빠른 처리:</strong> 
+                        수천 장의 이미지도 몇 분 안에 스캔 완료
+                    </li>
+                    <li>
+                        <strong>🎯 정확한 탐지:</strong> 
+                        단순 중복부터 비슷한 사진까지 놓치지 않습니다
+                    </li>
+                    <li>
+                        <strong>💾 쉬운 정리:</strong> 
+                        그룹별 자동 선택으로 클릭 한 번에 삭제
+                    </li>
+                    <li>
+                        <strong>🔒 안전한 사용:</strong> 
+                        로컬에서 실행되어 개인정보 걱정 없음
+                    </li>
+                </ul>
+            </section>
+
+            <!-- 사용 사례 -->
+            <section>
+                <h2>💡 사용 사례</h2>
+                <ul class="advantages-list">
+                    <li>
+                        <strong>📸 사진 정리:</strong> 
+                        여행 사진 중 중복 촬영된 사진이나 비슷한 각도의 사진 정리
+                    </li>
+                    <li>
+                        <strong>💾 디스크 공간 확보:</strong> 
+                        오래된 백업이나 다운로드 폴더에서 중복 이미지 제거
+                    </li>
+                    <li>
+                        <strong>🎨 디자인 작업:</strong> 
+                        유사한 디자인 시안이나 목업 파일 정리
+                    </li>
+                    <li>
+                        <strong>🗂️ 아카이브 관리:</strong> 
+                        대량의 이미지 라이브러리에서 중복/유사 항목 정리
+                    </li>
+                    <li>
+                        <strong>📱 스마트폰 백업:</strong> 
+                        자동 백업된 사진 중 연속 촬영된 유사 사진 찾기
+                    </li>
+                </ul>
+            </section>
+
+            <!-- 성능 -->
+            <section>
+                <h2>⚡ 얼마나 빠른가요?</h2>
+                <p style="font-size: 1.1em; line-height: 1.8;">
+                    • <strong>Hash 모드:</strong> 10,000장 이미지 약 5-10초<br>
+                    • <strong>pHash 모드:</strong> 1,000장 이미지 약 30-60초<br>
+                    • <strong>AI 모드:</strong> 100장 이미지 약 20-40초<br><br>
+                    <em>일반적인 PC 환경 기준</em>
+                </p>
+            </section>
+
+            <!-- CTA -->
+            <div class="cta-section">
+                <h2 style="color: white; margin-bottom: 15px;">지금 바로 시작하세요!</h2>
+                <p style="font-size: 1.2em; margin-bottom: 20px;">
+                    수천 장의 이미지를 정리하고 디스크 공간을 확보하세요
+                </p>
+                <a href="https://github.com/yourusername/duplicated_cleaner" class="cta-button">
+                    GitHub에서 다운로드
+                </a>
+            </div>
+        </div>
+        
+        <footer>
+            <p><strong>Image Duplicate Cleaner</strong> - Made with 🦀 Rust</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">
+                © 2026 · MIT License · Windows 10/11 지원
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
